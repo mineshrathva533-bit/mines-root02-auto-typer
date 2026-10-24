@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-app-bg: #F4F5F7;
+  --color-sidebar-bg: #FFFFFF;
+  --color-card-bg: #FFFFFF;
+  --color-primary-text: #17191C;
+  --color-secondary-text: #667085;
+  --color-muted-text: #98A2B3;
+  --color-primary-accent: #374151;
+  --color-primary-btn-bg: #252B33;
+  --color-primary-btn-text: #FFFFFF;
+  --color-border-subtle: #E5E7EB;
+  --color-input-bg: #FFFFFF;
+  --color-hover-bg: #F3F4F6;
+  --color-selected-bg: #E9ECEF;
+  --color-success: #15803D;
+  --color-error: #DC2626;
+  --color-warning: #D97706;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+:root {
+  --app-bg: #F4F5F7;
+  --sidebar-bg: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --text-primary: #17191C;
+  --text-secondary: #667085;
+  --text-muted: #98A2B3;
+  --primary-accent: #374151;
+  --primary-btn-bg: #252B33;
+  --primary-btn-text: #FFFFFF;
+  --border-color: #E5E7EB;
+  --input-bg: #FFFFFF;
+  --hover-bg: #F3F4F6;
+  --selected-bg: #E9ECEF;
+  --success: #15803D;
+  --error: #DC2626;
+  --warning: #D97706;
+}
+
+/* Subtle, polished custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #E5E7EB;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D1D5DB;
+}
+
+/* Base resets & typography */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--app-bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Park UI-inspired Elevation / Shadows */
+.park-shadow-sm {
+  box-shadow: 0 1px 2px 0 rgba(16, 24, 40, 0.04);
+}
+
+.park-shadow-card {
+  box-shadow: 0 1px 3px 0 rgba(16, 24, 40, 0.05), 0 1px 2px -1px rgba(16, 24, 40, 0.03);
+}
+
+.park-shadow-modal {
+  box-shadow: 0 20px 25px -5px rgba(16, 24, 40, 0.1), 0 8px 10px -6px rgba(16, 24, 40, 0.06);
+}
+
+/* Focus indicator conforming to accessibility */
+.park-focus-ring {
+  outline: none;
+}
+.park-focus-ring:focus-visible {
+  outline: 2px solid #252B33;
+  outline-offset: 2px;
+}

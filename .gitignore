@@ -1,8 +1,45 @@
-node_modules/
+# Python Bytecode & Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.cpython-*.pyc
+
+# Virtual Environments
+venv/
+env/
+ENV/
+.venv/
+
+# Build & Packaging Artifacts
 build/
 dist/
+*.manifest
+*.spec.bak
+
+# Inno Setup Portable Compiler
+tools/
+
+# Frontend & Node Dependencies
+node_modules/
+dist-ssr/
 coverage/
-.DS_Store
+
+# Application Logs & Diagnostics
 *.log
+data/*.log
+Mines.Root02/data/*.log
+
+# Temporary & Test Artifacts
+*.tmp
+*.write_test
+.pytest_cache/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# Environment Variables
 .env*
 !.env.example

@@ -1,6 +1,6 @@
-# Mines.Root02 — Desktop Auto Typer Application for Windows
+# mines.root02 — Desktop Auto Typer Application for Windows
 
-A lightweight, 100% free, offline, native Windows 11-inspired desktop Auto Typer designed by **Mines.Root02** for personal productivity, macro automation, and **faithful exact text reproduction**.
+A lightweight, 100% free, offline, native Windows 11-inspired desktop Auto Typer designed by **mines.root02** for personal productivity, macro automation, and **faithful exact text reproduction**.
 
 The application preserves every character, uppercase/lowercase letter, word order, punctuation mark, consecutive spaces, leading spaces, trailing spaces, tabs, newlines (`\n`, `\r\n`), blank lines, multiple paragraphs, and Gujarati/UTF-8 Unicode content without altering or normalizing whitespace.
 
@@ -42,10 +42,10 @@ The application preserves every character, uppercase/lowercase letter, word orde
 ## 📂 Project Structure
 
 ```
-Mines.Root02/
+mines.root02/
 ├── main.py                     # Application entry point and CLI args
 ├── requirements.txt            # Core dependencies (customtkinter, pynput, pyperclip, etc.)
-├── Mines.Root02.spec           # PyInstaller standalone executable specification
+├── mines.root02.spec           # PyInstaller standalone executable specification
 ├── version_info.txt            # Windows PE metadata (Product, Company, Description)
 ├── build.bat                   # Windows 1-click batch build script
 ├── run_tests.py                # Automated test suite runner (66+ tests)
@@ -55,7 +55,7 @@ Mines.Root02/
 │   ├── icon.ico                # Multi-resolution Windows application icon
 │   └── icon.png                # High-resolution PNG logo
 ├── app/
-│   ├── __init__.py             # Application metadata and version (1.0.0)
+│   ├── __init__.py             # Application metadata and version (1.1.0)
 │   ├── ui.py                   # Windows 11 Fluent style CustomTkinter desktop interface
 │   ├── editor.py               # Exact text preservation & non-destructive metrics
 │   ├── typing_engine.py        # 7-state thread-safe typing engine (5 modes)
@@ -91,7 +91,7 @@ python run_tests.py
 ### Results:
 ```
 ============================================================
- Mines.Root02 - Automated Test Suite Execution
+ mines.root02 - Automated Test Suite Execution
 ============================================================
 ...
 Ran 66 tests in 14.3s
@@ -116,16 +116,16 @@ python main.py
 
 ---
 
-## 📦 Building the Standalone Windows Executable (`Mines.Root02.exe`)
+## 📦 Building the Standalone Windows Executable (`mines.root02.exe`)
 
 The standalone `.exe` bundles Python, CustomTkinter, and all dependencies so end users do **not** need Python installed.
 
 ### Executable Properties:
-- **Product Name**: Mines.Root02
-- **File Description**: Mines.Root02 Auto Typer
-- **Product Version**: 1.0.0
-- **Company / Developer**: Mines.Root02
-- **Internal Name**: Mines.Root02
+- **Product Name**: mines.root02
+- **File Description**: mines.root02 Auto Typer
+- **Product Version**: 1.1.0
+- **Developer / Publisher**: Minesh Rathva
+- **Internal Name**: mines.root02
 
 ### Option A: Using the 1-Click Batch Script
 Double-click `build.bat` in Windows Explorer, or execute in Command Prompt:
@@ -136,9 +136,9 @@ build.bat
 ### Option B: Using PyInstaller Directly
 ```bash
 pip install pyinstaller
-python -m PyInstaller Mines.Root02.spec --noconfirm --clean
+python -m PyInstaller mines.root02.spec --noconfirm --clean
 ```
-The output executable will be created at `dist\Mines.Root02.exe`.
+The output executable will be created at `dist\mines.root02.exe`.
 
 ---
 
@@ -146,7 +146,7 @@ The output executable will be created at `dist\Mines.Root02.exe`.
 
 | Test Item | Verification Method | Expected Result |
 | :--- | :--- | :--- |
-| **Standard User Launch** | Double-click `Mines.Root02.exe` on standard Windows account | Starts immediately without UAC elevation prompt |
+| **Standard User Launch** | Double-click `mines.root02.exe` on standard Windows account | Starts immediately without UAC elevation prompt |
 | **Exact Paste Multi-Paragraph** | Paste multi-paragraph Ayurveda text with blank lines; run `Mode A: Exact Paste` into Notepad | Every paragraph and blank line is reproduced exactly |
 | **Gujarati Text Entry** | Type `ગુજરાતી લખાણ\n\nબીજો ફકરો`; run in Notepad | Text is typed without truncation or font corruption |
 | **Fixed-Interval Mode** | Set fixed interval (e.g. 50ms); run in editor | Keystrokes type out with predictable cadence |
@@ -161,5 +161,5 @@ The output executable will be created at `dist\Mines.Root02.exe`.
 
 ## 📄 License & Attribution
 This application is distributed under the [MIT License](LICENSE).
-Mines.Root02 is developed and maintained by **Mines.Root02**.
+mines.root02 is developed and maintained by **mines.root02**.
 Foundational components and original base code are attributed to the open source contributors under the MIT License.

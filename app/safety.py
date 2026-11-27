@@ -1,5 +1,5 @@
 """
-Safety and Windows Security Policy module for Mines.Root02.
+Safety and Windows Security Policy module for mines.root02.
 Enforces standard user permissions, input validation, and UAC/UIPI compatibility checks.
 """
 
@@ -64,7 +64,7 @@ def explain_windows_uipi_limitation() -> str:
     """
     return (
         "Note on Windows Security:\n"
-        "Mines.Root02 runs safely as a standard, non-elevated Windows application.\n"
+        "mines.root02 runs safely as a standard, non-elevated Windows application.\n"
         "Windows security policy (UIPI) prevents standard user applications from sending "
         "simulated keystrokes to elevated (Run as Administrator) windows such as elevated "
         "Command Prompt, Task Manager, or elevated IDEs. If your keystrokes are not appearing "

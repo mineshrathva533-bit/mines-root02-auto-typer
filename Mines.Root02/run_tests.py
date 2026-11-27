@@ -1,5 +1,5 @@
 """
-Test runner for Mines.Root02 test suite.
+Test runner for mines.root02 test suite.
 Discovers and executes all unit tests using Python's built-in unittest framework.
 """
 
@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 def run_all_tests():
     print("=" * 60)
-    print(" Mines.Root02 - Automated Test Suite Execution")
+    print(" mines.root02 - Automated Test Suite Execution")
     print("=" * 60)
 
     loader = unittest.TestLoader()

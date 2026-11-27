@@ -1,5 +1,5 @@
 """
-Session Statistics Manager for Mines.Root02.
+Session Statistics Manager for mines.root02.
 Tracks local metrics: characters typed, words processed, lines processed,
 total elapsed time, average typing speed, and completed sessions.
 Completely local, private, zero telemetry.
@@ -13,7 +13,7 @@ from typing import Optional, Dict, Any
 
 from app.settings_manager import get_default_data_dir
 
-logger = logging.getLogger("Mines.Root02.Stats")
+logger = logging.getLogger("mines.root02.Stats")
 
 
 @dataclass

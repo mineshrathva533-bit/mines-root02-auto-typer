@@ -1,9 +1,18 @@
 # -*- mode: python ; coding: utf-8 -*-
-# PyInstaller Spec for Mines.Root02
-# Produces standalone, portable Windows Mines.Root02.exe without requiring Python on end-user PC.
+# PyInstaller Spec for mines.root02
+# Produces standalone, portable Windows mines.root02.exe without requiring Python on end-user PC.
 
 import sys
 from PyInstaller.utils.hooks import collect_data_files
+
+# Global declarations for IDE language servers (Pylance / Pyright)
+try:
+    Analysis = Analysis  # type: ignore # noqa: F821
+    PYZ = PYZ  # type: ignore # noqa: F821
+    EXE = EXE  # type: ignore # noqa: F821
+except NameError:
+    from PyInstaller.building.build_main import Analysis  # type: ignore
+    from PyInstaller.building.api import PYZ, EXE  # type: ignore
 
 block_cipher = None
 
@@ -25,6 +34,9 @@ a = Analysis(
         'pynput.mouse._win32',
         'customtkinter',
         'pyperclip',
+        'PIL',
+        'PIL.Image',
+        'PIL.ImageTk',
     ],
     hookspath=[],
     hooksconfig={},
@@ -49,7 +61,7 @@ exe = EXE(
     a.zipfiles,
     a.datas,
     [],
-    name='Mines.Root02',
+    name='mines.root02',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

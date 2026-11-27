@@ -1,13 +1,14 @@
 """
-Global Hotkey Manager for Mines.Root02.
+Global Hotkey Manager for mines.root02.
 Uses pynput to listen for global hotkeys across Windows applications.
-Handles duplicate shortcuts, registration failures, and safe modifier releases.
+Handles duplicate shortcuts, speed adjustment shortcuts, snippet hotkeys,
+and safe modifier releases.
 """
 
 import logging
-from typing import Callable, Dict, Optional
+from typing import Callable, Dict, Optional, Any
 
-logger = logging.getLogger("Mines.Root02.Hotkeys")
+logger = logging.getLogger("mines.root02.Hotkeys")
 
 try:
     from pynput import keyboard
@@ -21,10 +22,15 @@ def normalize_hotkey_format(hk: str) -> str:
     """Normalizes UI hotkey strings into pynput format (e.g. 'Ctrl+Shift+Escape' -> '<ctrl>+<shift>+<esc>')."""
     mapping = {
         "ctrl": "<ctrl>",
+        "control": "<ctrl>",
         "shift": "<shift>",
         "alt": "<alt>",
         "escape": "<esc>",
         "esc": "<esc>",
+        "up": "<up>",
+        "down": "<down>",
+        "left": "<left>",
+        "right": "<right>",
         "f1": "<f1>",
         "f2": "<f2>",
         "f3": "<f3>",
@@ -38,8 +44,10 @@ def normalize_hotkey_format(hk: str) -> str:
         "f11": "<f11>",
         "f12": "<f12>",
         "enter": "<enter>",
+        "return": "<enter>",
         "space": "<space>",
         "tab": "<tab>",
+        "backspace": "<backspace>",
     }
 
     tokens = [t.strip().lower() for t in hk.replace("+", " ").split()]
@@ -57,6 +65,8 @@ def normalize_hotkey_format(hk: str) -> str:
 class HotkeyManager:
     """
     Manages global keyboard shortcuts with error handling and fallback reporting.
+    Supports Start, Toggle Pause, Stop, Emergency Stop, Speed Up, Speed Down,
+    and individual Snippet hotkeys.
     """
 
     def __init__(
@@ -65,11 +75,15 @@ class HotkeyManager:
         on_toggle_pause: Optional[Callable[[], None]] = None,
         on_stop: Optional[Callable[[], None]] = None,
         on_emergency_stop: Optional[Callable[[], None]] = None,
+        on_speed_up: Optional[Callable[[], None]] = None,
+        on_speed_down: Optional[Callable[[], None]] = None,
     ):
         self.on_start = on_start
         self.on_toggle_pause = on_toggle_pause
         self.on_stop = on_stop
         self.on_emergency_stop = on_emergency_stop
+        self.on_speed_up = on_speed_up
+        self.on_speed_down = on_speed_down
 
         self._hotkey_listener: Optional[Any] = None
         self._is_active: bool = False
@@ -81,6 +95,9 @@ class HotkeyManager:
         pause_hk: str = "F7",
         stop_hk: str = "Escape",
         emergency_hk: str = "Ctrl+Shift+Escape",
+        speed_up_hk: str = "Ctrl+Up",
+        speed_down_hk: str = "Ctrl+Down",
+        snippet_hotkeys: Optional[Dict[str, Callable[[], None]]] = None,
     ) -> bool:
         """Starts global hotkey listener with the configured shortcuts."""
         self.stop_listening()
@@ -90,9 +107,9 @@ class HotkeyManager:
             logger.warning(self.last_registration_error)
             return False
 
-        # Check for duplicates
-        shortcuts = [start_hk.lower(), pause_hk.lower(), stop_hk.lower(), emergency_hk.lower()]
-        if len(set(shortcuts)) < len(shortcuts):
+        # Gather main shortcuts to check for collisions
+        main_shortcuts = [s.strip().lower() for s in (start_hk, pause_hk, stop_hk, emergency_hk) if s.strip()]
+        if len(set(main_shortcuts)) < len(main_shortcuts):
             self.last_registration_error = "Duplicate hotkey assignments detected. Please assign unique keys."
             logger.warning(self.last_registration_error)
             return False
@@ -112,12 +129,25 @@ class HotkeyManager:
             if self.on_emergency_stop and emergency_hk:
                 hotkeys_dict[normalize_hotkey_format(emergency_hk)] = self.on_emergency_stop
 
+            if self.on_speed_up and speed_up_hk:
+                hotkeys_dict[normalize_hotkey_format(speed_up_hk)] = self.on_speed_up
+
+            if self.on_speed_down and speed_down_hk:
+                hotkeys_dict[normalize_hotkey_format(speed_down_hk)] = self.on_speed_down
+
+            if snippet_hotkeys:
+                for snip_hk, snip_cb in snippet_hotkeys.items():
+                    if snip_hk and snip_cb:
+                        fmt_hk = normalize_hotkey_format(snip_hk)
+                        if fmt_hk not in hotkeys_dict:
+                            hotkeys_dict[fmt_hk] = snip_cb
+
             self._hotkey_listener = keyboard.GlobalHotKeys(hotkeys_dict)
             self._hotkey_listener.daemon = True
             self._hotkey_listener.start()
             self._is_active = True
             self.last_registration_error = None
-            logger.info("Global hotkeys successfully registered: %s", hotkeys_dict.keys())
+            logger.info("Global hotkeys successfully registered: %s", list(hotkeys_dict.keys()))
             return True
 
         except Exception as exc:

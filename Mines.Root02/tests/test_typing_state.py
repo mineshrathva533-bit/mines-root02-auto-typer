@@ -22,7 +22,10 @@ class TestTypingState(unittest.TestCase):
         cfg = EngineConfig(mode=TypingMode.EXACT_PASTE, countdown_seconds=0, restore_clipboard=False)
 
         engine.start("Exact text preservation payload\n\nSecond line", cfg)
-        time.sleep(0.3)
+        for _ in range(100):
+            if engine.state == TypingState.COMPLETED:
+                break
+            time.sleep(0.02)
 
         self.assertIn(TypingState.TYPING, states)
         self.assertIn(TypingState.COMPLETED, states)
@@ -42,7 +45,10 @@ class TestTypingState(unittest.TestCase):
         cfg = EngineConfig(mode=TypingMode.FIXED_INTERVAL, fixed_delay_ms=2, countdown_seconds=0)
 
         engine.start("FixedMode", cfg)
-        time.sleep(0.15)
+        for _ in range(100):
+            if engine.state == TypingState.COMPLETED:
+                break
+            time.sleep(0.02)
 
         self.assertIn(TypingState.TYPING, states)
         self.assertIn(TypingState.COMPLETED, states)

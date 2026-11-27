@@ -1,5 +1,5 @@
 """
-Automated Text Preservation Tests for Mines.Root02 Auto Typer.
+Automated Text Preservation Tests for mines.root02 Auto Typer.
 Verifies exact character-by-character preservation of user input strings without
 trimming, whitespace collapse, paragraph merging, or character modifications.
 Directly tests the 10 mandatory test strings, CRLF, Gujarati text, and multiline formatting.

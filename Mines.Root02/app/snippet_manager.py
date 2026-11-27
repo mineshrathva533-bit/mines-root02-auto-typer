@@ -1,5 +1,5 @@
 """
-Snippet Manager for Mines.Root02.
+Snippet Manager for mines.root02.
 Handles snippet storage, categorization, search, duplication, hotkey binding, and JSON import/export.
 """
 
@@ -13,7 +13,7 @@ import uuid
 
 from app.settings_manager import get_default_data_dir
 
-logger = logging.getLogger("Mines.Root02.Snippets")
+logger = logging.getLogger("mines.root02.Snippets")
 
 
 @dataclass
@@ -122,6 +122,10 @@ class SnippetManager:
             return False
 
     def get_all(self) -> List[Snippet]:
+        return list(self._snippets)
+
+    @property
+    def snippets(self) -> List[Snippet]:
         return list(self._snippets)
 
     def get_by_id(self, snippet_id: str) -> Optional[Snippet]:

@@ -21,6 +21,10 @@ class TestClipboard(unittest.TestCase):
         if not self.clip.is_available():
             self.skipTest("pyperclip not installed in environment, skipping live clipboard test")
 
+        # Test if the execution environment permits clipboard read and write operations
+        if not self.clip.set_text("CLIPBOARD_SANITY_CHECK") or self.clip.get_text() != "CLIPBOARD_SANITY_CHECK":
+            self.skipTest("Clipboard station not accessible in current execution environment")
+
         original_text = "ORIGINAL_PRESERVED_CLIPBOARD_TEXT_123"
         self.clip.set_text(original_text)
 

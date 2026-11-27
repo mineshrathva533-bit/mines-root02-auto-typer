@@ -1,6 +1,6 @@
 {
-  "name": "Mines.Root02 - Desktop Auto Typer Application for Windows",
-  "description": "Completely free, offline, lightweight Windows desktop Auto Typer application Mines.Root02 with human-like typing, macro tokens, global hotkeys, snippet manager, and PyInstaller standalone build.",
+  "name": "mines.root02 - Desktop Auto Typer Application for Windows",
+  "description": "Completely free, offline, lightweight Windows desktop Auto Typer application mines.root02 with human-like typing, macro tokens, global hotkeys, snippet manager, and PyInstaller standalone build.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

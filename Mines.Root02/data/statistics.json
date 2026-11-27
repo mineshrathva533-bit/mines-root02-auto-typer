@@ -1,8 +1,8 @@
 {
-  "chars_typed": 0,
-  "words_processed": 0,
-  "lines_processed": 0,
-  "total_elapsed_seconds": 0.0,
-  "completed_sessions": 0,
-  "average_wpm": 0.0
+  "chars_typed": 295910,
+  "words_processed": 50752,
+  "lines_processed": 2842,
+  "total_elapsed_seconds": 16567.992957115173,
+  "completed_sessions": 49,
+  "average_wpm": 214.3
 }

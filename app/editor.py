@@ -1,5 +1,5 @@
 """
-Text Editor logic and exact text preservation helpers for Mines.Root02.
+Text Editor logic and exact text preservation helpers for mines.root02.
 Guarantees 100% faithful reproduction of user-supplied text without trimming,
 collapsing whitespace, stripping blank lines, or normalizing content.
 """

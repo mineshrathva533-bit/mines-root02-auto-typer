@@ -1,5 +1,5 @@
 """
-Mines.Root02 - Desktop Auto Typer Application for Windows
+mines.root02 - Desktop Auto Typer Application for Windows
 Entry point for launching the desktop application.
 """
 
@@ -34,16 +34,30 @@ def configure_logging(data_dir: Path, debug: bool = False):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Mines.Root02 - Desktop Auto Typer Application for Windows")
+    parser = argparse.ArgumentParser(description="mines.root02 - Desktop Auto Typer Application for Windows")
     parser.add_argument("--dev", action="store_true", help="Run in development mode with verbose logging")
     parser.add_argument("--data-dir", type=str, default="", help="Custom user data directory path")
     parser.add_argument("--test-mode", action="store_true", help="Initialize without launching GUI loop")
     args = parser.parse_args()
 
-    data_dir = Path(args.data_dir) if args.data_dir else get_default_data_dir()
+    try:
+        data_dir = Path(args.data_dir) if args.data_dir else get_default_data_dir()
+    except PermissionError as e:
+        if not args.test_mode:
+            try:
+                import tkinter as tk
+                from tkinter import messagebox
+                root = tk.Tk()
+                root.withdraw()
+                messagebox.showerror("mines.root02 — Storage Error", str(e))
+                root.destroy()
+            except Exception:
+                pass
+        print(f"\n[ERROR] {e}\n", file=sys.stderr)
+        sys.exit(1)
     configure_logging(data_dir, debug=args.dev)
 
-    logging.info("Starting Mines.Root02 v1.0.0 (Data directory: %s)", data_dir)
+    logging.info("Starting mines.root02 v1.1.0 (Data directory: %s)", data_dir)
 
     if not HAS_CTK and not args.test_mode:
         print("\n[Notice] CustomTkinter is not installed in this environment.")
@@ -55,6 +69,7 @@ def main():
     app = AutoTyperApp(data_dir=data_dir)
 
     if not args.test_mode and HAS_CTK:
+        logging.info("mines.root02 window is running. Close the window to exit.")
         app.run()
     else:
         logging.info("Test mode initialized successfully. Exiting.")

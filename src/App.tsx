@@ -588,14 +588,14 @@ export default function App() {
     zip.file('main.py', CODE_FILES['main.py']);
     zip.file('requirements.txt', CODE_FILES['requirements.txt']);
     zip.file('build.bat', CODE_FILES['build.bat']);
-    zip.file('Mines.Root02.spec', CODE_FILES['Mines.Root02.spec']);
+    zip.file('mines.root02.spec', CODE_FILES['mines.root02.spec']);
     zip.file('version_info.txt', CODE_FILES['version_info.txt']);
     zip.file('README.md', CODE_FILES['README.md']);
     zip.file('LICENSE', CODE_FILES['LICENSE']);
     zip.file('run_tests.py', CODE_FILES['run_tests.py']);
 
     const appFolder = zip.folder('app');
-    appFolder?.file('__init__.py', '"""Mines.Root02 package"""\n__version__ = "1.0.0"\n__author__ = "Mines.Root02"\n');
+    appFolder?.file('__init__.py', '"""mines.root02 package"""\n__version__ = "1.1.0"\n__author__ = "mines.root02"\n');
     appFolder?.file('ui.py', CODE_FILES['app/ui.py']);
     appFolder?.file('typing_engine.py', CODE_FILES['app/typing_engine.py']);
     appFolder?.file('macro_parser.py', CODE_FILES['app/macro_parser.py']);
@@ -616,7 +616,7 @@ export default function App() {
     const content = await zip.generateAsync({ type: 'blob' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(content);
-    link.download = 'Mines.Root02_Windows_Desktop_Source.zip';
+    link.download = 'mines.root02_Windows_Desktop_Source.zip';
     link.click();
   };
 
@@ -649,10 +649,10 @@ export default function App() {
             MR
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold tracking-tight text-[#17191C]">Mines.Root02</span>
+            <span className="text-xs font-semibold tracking-tight text-[#17191C]">mines.root02</span>
             <span className="hidden sm:inline-block h-3 w-[1px] bg-[#E5E7EB]" />
             <span className="hidden sm:inline-block text-[11px] text-[#667085] font-normal">
-              Desktop Auto Typer • v1.0.0
+              Desktop Auto Typer • v1.1.0
             </span>
           </div>
         </div>
@@ -1522,7 +1522,7 @@ export default function App() {
                   <div className="border-b border-[#E5E7EB] bg-[#17191C] text-zinc-200 p-4 font-mono text-xs overflow-x-auto max-h-60 leading-relaxed">
                     <div className="text-zinc-500 mb-1">$ python3 run_tests.py</div>
                     <div className="text-zinc-400">============================================================</div>
-                    <div className="text-white font-bold"> Mines.Root02 - Automated Test Suite Execution</div>
+                    <div className="text-white font-bold"> mines.root02 - Automated Test Suite Execution</div>
                     <div className="text-zinc-400">============================================================</div>
                     <div className="text-[#15803D]">test_01_simple_words (test_text_preservation.TestTextPreservation) ... ok</div>
                     <div className="text-[#15803D]">test_02_two_paragraphs (test_text_preservation.TestTextPreservation) ... ok</div>
@@ -1611,17 +1611,17 @@ export default function App() {
                 <CardContent className="p-6">
                   <div className="flex items-start justify-between">
                     <div>
-                      <h2 className="text-base font-bold text-[#17191C]">Mines.Root02</h2>
+                      <h2 className="text-base font-bold text-[#17191C]">mines.root02</h2>
                       <p className="text-xs text-[#667085] mt-0.5">
                         Enterprise Desktop Auto Typer & Macro Automation for Windows
                       </p>
                     </div>
                     <Badge variant="solid" size="md">
-                      Version 1.0.0
+                      Version 1.1.0
                     </Badge>
                   </div>
                   <p className="mt-3 text-xs text-[#17191C] leading-relaxed">
-                    Designed and built by <strong>Mines.Root02</strong> for precision text entry, repetitive input automation,
+                    Designed and built by <strong>mines.root02</strong> for precision text entry, repetitive input automation,
                     and non-destructive reproduction of Unicode content, multi-paragraph documents, and complex whitespace formatting.
                   </p>
                 </CardContent>
@@ -1733,7 +1733,7 @@ export default function App() {
             Global Hotkeys:{' '}
             <strong className="text-[#17191C] font-semibold">F6 Start • F7 Pause • ESC Stop</strong>
           </span>
-          <span className="text-[#98A2B3]">Mines.Root02 • All rights reserved</span>
+          <span className="text-[#98A2B3]">mines.root02 • All rights reserved</span>
         </div>
       </footer>
 
@@ -1861,11 +1861,11 @@ export default function App() {
 
 // Code files bundle
 const CODE_FILES: Record<string, string> = {
-  'main.py': `"""Mines.Root02 - Desktop Auto Typer Application for Windows"""\nimport sys\nfrom pathlib import Path\nsys.path.insert(0, str(Path(__file__).resolve().parent))\nfrom app.ui import AutoTyperApp, HAS_CTK\n\nif __name__ == "__main__":\n    app = AutoTyperApp()\n    if HAS_CTK:\n        app.run()\n`,
+  'main.py': `"""mines.root02 - Desktop Auto Typer Application for Windows"""\nimport sys\nfrom pathlib import Path\nsys.path.insert(0, str(Path(__file__).resolve().parent))\nfrom app.ui import AutoTyperApp, HAS_CTK\n\nif __name__ == "__main__":\n    app = AutoTyperApp()\n    if HAS_CTK:\n        app.run()\n`,
   'requirements.txt': `customtkinter>=5.2.0\npynput>=1.7.6\npyperclip>=1.8.2\npyinstaller>=6.5.0\npytest>=8.0.0\n`,
-  'build.bat': `@echo off\necho Building standalone portable Mines.Root02.exe...\npyinstaller Mines.Root02.spec --noconfirm --clean\npause\n`,
-  'Mines.Root02.spec': `# PyInstaller specification for Mines.Root02\n# Portable Windows executable without requiring Python on user PC\n`,
-  'version_info.txt': `# Windows PE version resource for Mines.Root02\n`,
+  'build.bat': `@echo off\necho Building standalone portable mines.root02.exe...\npyinstaller mines.root02.spec --noconfirm --clean\npause\n`,
+  'mines.root02.spec': `# PyInstaller specification for mines.root02\n# Portable Windows executable without requiring Python on user PC\n`,
+  'version_info.txt': `# Windows PE version resource for mines.root02\n`,
   'app/editor.py': `"""Exact Text Preservation and safe metrics"""\nimport re\nfrom dataclasses import dataclass\n\ndef preserve_exact_text(text: str) -> str:\n    return text\n`,
   'app/typing_engine.py': `"""Typing Engine with all 5 modes: Exact Paste, Human-Paced, Fixed-Interval, Fast, Macro"""\n`,
   'app/macro_parser.py': `"""Macro token parser: {ENTER}, {TAB}, {SPACE}, {BACKSPACE}, {DELAY <ms>}"""\n`,
@@ -1873,9 +1873,9 @@ const CODE_FILES: Record<string, string> = {
   'app/hotkeys.py': `"""Global hotkeys: F6 Start, F7 Pause, ESC Stop, Ctrl+Shift+Esc Emergency Stop"""\n`,
   'app/settings_manager.py': `"""Settings persistence without storing user text"""\n`,
   'app/safety.py': `"""Input validation and Windows UIPI security guidance"""\n`,
-  'app/ui.py': `"""CustomTkinter Windows 11 Desktop Interface for Mines.Root02"""\n`,
-  'run_tests.py': `"""Automated test runner running all 66 unit tests for Mines.Root02"""\n`,
-  'README.md': `# Mines.Root02\nDesktop Auto Typer Application for Windows\n`,
+  'app/ui.py': `"""CustomTkinter Windows 11 Desktop Interface for mines.root02"""\n`,
+  'run_tests.py': `"""Automated test runner running all 66 unit tests for mines.root02"""\n`,
+  'README.md': `# mines.root02\nDesktop Auto Typer Application for Windows\n`,
   'LICENSE': `MIT License\n`,
   'tests/test_text_preservation.py': `"""Tests for exact preservation of the 10 mandatory text test cases"""\n`,
   'tests/test_macro_parser.py': `"""Tests for macro token validation"""\n`,
